@@ -1,0 +1,24 @@
+name: Disponibilites Airbnb
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: disponibilites
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/maj_disponibilites.py
+        env:
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+      - run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "maj-disponibilites"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/disponibilites.json
+            git commit -m "Mise à jour des disponibilités Airbnb"
+            git push
+          fi

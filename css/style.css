@@ -783,3 +783,24 @@ p + p { margin-top: var(--space-4); }
   .main-nav a { font-size: var(--text-lg); }
   .main-nav > .btn { display: inline-flex; margin-top: var(--space-8); }
 }
+
+/* ===== Calendrier des disponibilités ===== */
+.dispo { max-width: 760px; margin: 0 auto; background: var(--color-surface-2); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); padding: var(--space-6); position: relative; }
+.dispo__nav { position: absolute; top: var(--space-5); left: var(--space-4); right: var(--space-4); display: flex; justify-content: space-between; pointer-events: none; }
+.dispo__btn { pointer-events: auto; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.dispo__btn:disabled { opacity: .35; cursor: default; }
+.dispo__months { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-8); }
+.dispo__month h3 { text-align: center; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 400; margin: 0 0 var(--space-4); text-transform: capitalize; }
+.dispo__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.dispo__dow { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; padding-bottom: 4px; }
+.dispo__day { font-size: var(--text-sm); padding: .45rem 0; border-radius: var(--radius-sm); }
+.dispo__day.is-free { background: var(--color-olive-highlight); color: var(--color-olive-active); }
+.dispo__day.is-busy { background: var(--color-primary-highlight); color: var(--color-primary-active); text-decoration: line-through; }
+.dispo__day.is-past { color: var(--color-text-faint); }
+.dispo__legend { display: flex; gap: var(--space-6); justify-content: center; margin-top: var(--space-6); font-size: var(--text-sm); }
+.dispo__legend > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.dispo__sw { width: 1rem; height: 1rem; border-radius: 3px; display: inline-block; }
+.dispo__sw--libre { background: var(--color-olive-highlight); border: 1px solid var(--color-olive); }
+.dispo__sw--occupe { background: var(--color-primary-highlight); border: 1px solid var(--color-primary); }
+.dispo__note { text-align: center; font-size: var(--text-xs); color: var(--color-text-muted); margin: var(--space-3) 0 0; }
+@media (max-width: 640px) { .dispo { padding: var(--space-4); } .dispo__months { grid-template-columns: 1fr; } .dispo__month + .dispo__month { display: none; } .dispo__nav { top: var(--space-3); } }

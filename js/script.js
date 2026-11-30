@@ -927,6 +927,14 @@
     'convFinale.lede': 'A stay, a private reception, or simply a visit to the estate — contact us on WhatsApp, by email, or through our quote request form.',
     'convFinale.cta1': 'Request a quote',
     'convFinale.cta2': 'Contact us on WhatsApp',
+    'dispo.kicker': 'Availability',
+    'dispo.h2': 'Villa calendar',
+    'dispo.lede': 'Check available dates before requesting a quote. This calendar updates automatically from our Airbnb bookings.',
+    'dispo.prev': 'Previous month',
+    'dispo.next': 'Next month',
+    'dispo.libre': 'Available',
+    'dispo.occupe': 'Booked',
+    'dispo.note': 'Availability is indicative and confirmed when we receive your quote request.',
   };
 
   var STORAGE_KEY = 'siteLang';
